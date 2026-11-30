@@ -1,0 +1,51 @@
+.agents/kb/README.md
+  s_d16cbdac1e2f64::t_2510aa46f742b8 16,26,56
+.agents/kb/beam-elixir-stack.md
+  s_d16cbdac1e2f64::t_1d230dc8459e0d 40,57,119-121
+.agents/kb/c2pa.md
+  s_d16cbdac1e2f64::t_bd436234812fb2 34,335-336
+.agents/kb/conventional-commits.md
+  s_d16cbdac1e2f64::t_8c24e069f45143 28,75-76
+.agents/kb/dcmi-terms.md
+  s_d16cbdac1e2f64::t_4ef8ebe34d2473 16
+.agents/kb/index.md
+  s_d16cbdac1e2f64::t_f1b49d5b1ae733 28-38
+.agents/kb/iso-29148-srs.md
+  s_d16cbdac1e2f64::t_7f1d46a5bbe289 27,52-53
+.agents/kb/iso-42010-adr.md
+  s_d16cbdac1e2f64::t_542d7a2b20e773 26,64-65
+.agents/kb/ocfl.md
+  s_d16cbdac1e2f64::t_687e6094351ee7 19,23,34,36,394-395
+.agents/kb/okf.md
+  s_d16cbdac1e2f64::t_c9730b1f0b4be2 10,15-17,21,29-31,46-49,51,53-59,61-67,151-157,186-201,211-212,217,220-223,225,227-232,262-264,294,297,310,312,316,334,383-387,395-399,401,422,437-445,447,453-460,502,505,518-521,531-532,575-580,591-593,598-602,606-612,615-629,637-638,651-652,654-655,657-664
+.agents/kb/prov-o.md
+  s_d16cbdac1e2f64::t_78a5152d7b86a7 16
+.agents/kb/rfc-2119-req-terms.md
+  s_d16cbdac1e2f64::t_41bddc27820563 27,45-46
+.agents/kb/rfc-3339-date-and-time.md
+  s_d16cbdac1e2f64::t_2db39a927e9cf2 29,114-115
+.agents/kb/schema-org.md
+  s_d16cbdac1e2f64::t_f7bdba70e5f8b1 4,190,659
+.agents/kb/tauri-2.md
+  s_d16cbdac1e2f64::t_cbd97ebce73ad4 21-22,52
+.agents/skills/kb-synthesizer/SKILL-kb-synthesizer.md
+  s_d16cbdac1e2f64::t_625e2ea0c190ad 85-88,198
+resources/references/okf-full-spec-v2.md
+  s_d16cbdac1e2f64::t_412a0208a7e9c4 1-1006
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "83fa118651b088cbf30493fe1d833bb7cb764962",
+  "prompts": {},
+  "sessions": {
+    "s_d16cbdac1e2f64": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f8bc7f20-3f57-4713-b557-01df8a4ae3e1",
+        "model": "unknown"
+      },
+      "human_author": "Peter Van Garderen <vangarderen.peter@gmail.com>"
+    }
+  }
+}
