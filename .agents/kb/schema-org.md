@@ -1,7 +1,7 @@
 ---
 type: Reference
 title: Schema.org — Structured Data Vocabulary Reference
-description: Agent-facing synthesis of Schema.org v30.1: type system, data model, serialisation formats, usage patterns, agent constraints, and complete type hierarchy overview.
+description: "Agent-facing synthesis of Schema.org v30.1: type system, data model, serialisation formats, usage patterns, agent constraints, and complete type hierarchy overview."
 resource: https://schema.org
 tags: [schema.org, structured-data, json-ld, microdata, rdfa, seo, semantic-web, type-hierarchy]
 status: stable
@@ -187,7 +187,7 @@ Domain-specific **extensions** are hosted under subdomains:
 
 The ~800 Schema.org types descend from a single root `Thing`. There are 11 direct children of `Thing`. Types support **multiple inheritance** — a type may descend from more than one parent. Always select the **most specific applicable type**.[^schemaorg-full]
 
-### Root: `Thing`
+### Root: `Thing`[^schemaorg-thing]
 
 Universal properties available on every type:
 
@@ -656,3 +656,4 @@ Subtypes: none defined in core; used directly for species, genera, etc.
 [^schemaorg-org]: Schema.org Organization — https://schema.org/Organization
 [^schemaorg-place]: Schema.org Place — https://schema.org/Place
 [^schemaorg-product]: Schema.org Product — https://schema.org/Product
+[^schemaorg-thing]: Schema.org Thing — https://schema.org/Thing

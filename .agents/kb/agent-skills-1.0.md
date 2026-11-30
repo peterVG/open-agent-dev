@@ -12,11 +12,6 @@ status: stable
 generated:
   by: process:kb-synthesizer
   at: '2026-07-26T18:00:00Z'
-sources:
-- id: agent-skills
-  resource: .agents/kb/agent-skills-1.0.md
-  title: Agent Skills 1.0 (project synthesis)
-  author: process:project-template
 kb-title: Agent Skills 1.0 Specification
 last-updated: '2026-07-26T18:00:00Z'
 domain: Agent Framework, Standards

@@ -13,7 +13,7 @@ sources:
     resource: https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
     title: DCMI Metadata Terms — DCMI Recommendation
     author: process:DCMI-Usage-Board
-    last_modified: 2020-01-20
+    last_modified: 2020-01-20T00:00:00Z
 kb-title: DCMI Metadata Terms (dcterms)
 source-url: https://www.dublincore.org/specifications/dublin-core/dcmi-terms/
 spec-version: "2020-01-20"

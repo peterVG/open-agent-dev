@@ -13,7 +13,7 @@ sources:
     resource: https://www.w3.org/TR/2013/REC-prov-o-20130430/
     title: PROV-O — The PROV Ontology, W3C Recommendation 30 April 2013
     author: process:w3c
-    last_modified: 2013-04-30
+    last_modified: 2013-04-30T00:00:00Z
 kb-title: PROV-O — The PROV Ontology (W3C Recommendation)
 source-url: https://www.w3.org/TR/2013/REC-prov-o-20130430/
 spec-version: "REC-20130430"

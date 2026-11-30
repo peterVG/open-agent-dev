@@ -13,7 +13,7 @@ generated:
   at: '2026-07-26T18:00:00Z'
 sources:
 - id: okf-kb
-  resource: .agents/kb/okf.md
+  resource: ./okf.md
   title: OKF v0.2 project synthesis
 kb-title: Knowledge Base Bundle Guide
 last-updated: '2026-07-26T18:00:00Z'
@@ -23,7 +23,7 @@ domain: Agent Framework, Documentation
 # Knowledge Base (`.agents/kb`)
 
 
-**OKF bundle:** This directory is an [Open Knowledge Format (OKF) v0.2](./okf.md) Knowledge Bundle. Browse concepts via [index.md](./index.md). Every concept file (except reserved `index.md` / `log.md`) MUST have YAML frontmatter with a non-empty `type`. New entries MUST be written using the [kb-synthesizer](../skills/kb-synthesizer/SKILL-kb-synthesizer.md) skill.
+**OKF bundle:** This directory is an [Open Knowledge Format (OKF) v0.2](./okf.md) Knowledge Bundle.[^okf-kb] Browse concepts via [index.md](./index.md). Every concept file (except reserved `index.md` / `log.md`) MUST have YAML frontmatter with a non-empty `type`. New entries MUST be written using the [kb-synthesizer](../skills/kb-synthesizer/SKILL-kb-synthesizer.md) skill.
 
 This directory contains **synthesized domain knowledge** optimized for AI agent conceptual understanding and project conventions.
 
@@ -53,3 +53,4 @@ Files in `.agents/kb` are intended to be explicitly referenced by users or autom
 - Full API documentation for third party services (put in `resources/references/`).
 - 50-page protocol specifications (put in `resources/references/`).
 
+[^okf-kb]: OKF v0.2 project synthesis

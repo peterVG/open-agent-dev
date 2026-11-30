@@ -24,7 +24,6 @@ sources:
   title: Phoenix documentation
 kb-title: BEAM / Elixir / Phoenix stack reference
 source-url: https://hexdocs.pm/elixir/
-spec-version: '0.2'
 last-updated: '2026-10-16T00:00:00Z'
 domain: Software Architecture, BEAM, Elixir, Phoenix
 copyright: Pieter Van Garderen (2026)
@@ -38,7 +37,7 @@ license: MIT
 # Baseline Stack
 
 ## Web & Real-time UX
-* **Phoenix:** The web framework. Serves HTTP endpoints, JSON APIs, and static assets.
+* **Phoenix:** The web framework. Serves HTTP endpoints, JSON APIs, and static assets.[^phoenix-docs]
 * **Phoenix LiveView:** Server-rendered, stateful UI over WebSockets. The server pushes DOM diffs, so real-time updates (progress, notifications, live data) need no page refresh.
     * **LiveView Streams:** Manage large or growing collections in the browser (feeds, logs, chat history) by sending only the changed items over the wire.
     * **Hooks (JS interop):** Small client-side hooks for behaviour LiveView cannot express on its own (e.g. keeping a scroll container pinned to the latest item).
@@ -55,7 +54,7 @@ license: MIT
 * **Broadway (optional):** For high-volume ingestion from message brokers (e.g. SQS, RabbitMQ, Kafka) with batching and back-pressure.
 
 ## OTP Supervision
-* Structure every long-lived process under a supervision tree. Prefer `Task.Supervisor`, `DynamicSupervisor`, and `PartitionSupervisor` over unsupervised `spawn`.
+* Structure every long-lived process under a supervision tree. Prefer `Task.Supervisor`, `DynamicSupervisor`, and `PartitionSupervisor` over unsupervised `spawn`.[^elixir-docs]
 * Bound concurrency explicitly (pool sizes, Oban queue limits, `PartitionSupervisor` partitions) so the system never starts more parallel work than the host can handle.
 * Let processes crash and be restarted by their supervisor rather than wrapping everything in defensive rescue blocks, but every error MUST still be logged, raised, or returned (see `AGENTS.md`).
 
@@ -117,3 +116,6 @@ Do not add these by default. Introduce them only when a requirement or ADR calls
 * **Vector search (pgvector):** Store and query embeddings in PostgreSQL for semantic search, via the `pgvector` extension and Ecto type.
 * **Infrastructure as Code:** e.g. Terraform to provision infrastructure and Ansible (or an equivalent) to configure hosts and deploy releases, per ADR.
 * **Multi-architecture builds:** When targets span CPU architectures (e.g. ARM64 and x86_64), keep the code portable and have CI (e.g. GitHub Actions) build a separate release per target architecture, since releases include the ERTS for their build platform.
+
+[^elixir-docs]: Elixir documentation
+[^phoenix-docs]: Phoenix documentation

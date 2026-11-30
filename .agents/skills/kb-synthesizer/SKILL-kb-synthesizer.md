@@ -82,8 +82,10 @@ Every non-reserved `.md` file under `.agents/kb/` MUST satisfy OKF v0.2 conforma
 | Family | Keys | Rules (see okf.md §5) |
 |--------|------|------------------------|
 | Provenance | `sources` | List of entries; each entry **REQUIRES** `resource` (URL, bundle-relative `/path`, or scope descriptor). Use stable `id` when body footnotes cite the source. Optional credibility: `author`, `usage_count`, `last_modified`; optional sibling `usage_window`. |
-| Trust | `generated`, `verified` | `generated: { by, at }` — `by` is an **actor** (§7); `at` is ISO 8601. `verified` is a list of `{ by, at }` (bare mapping ≡ one-element list). |
-| Lifecycle | `status`, `stale_after` | `status`: `draft` \| `stable` \| `deprecated` (absent ⇒ `stable`). `stale_after`: absolute `YYYY-MM-DD` only. |
+| Trust | `generated`, `verified` | `generated: { by, at }` — `by` is an **actor** (§7). `verified` is a list of `{ by, at }` (bare mapping ≡ one-element list). |
+| Lifecycle | `status`, `stale_after` | `status`: `draft` \| `stable` \| `deprecated` (absent ⇒ `stable`). `stale_after` is optional. |
+
+**Timestamp-valued keys** (`generated.at`, `verified[].at`, `sources[].last_modified`, `usage_window.from`, `usage_window.to`, `stale_after`, and extension `last-updated`): write an ISO 8601 datetime with an explicit UTC offset, the same shape as `generated.at` below (for example `2026-09-23T00:00:00Z`). A concept is stale when `now >= stale_after`. Only `log.md` headings use `YYYY-MM-DD` (step 5). Full rules: [okf.md](../../kb/okf.md) §5.
 
 **Actor convention** (`generated.by`, `verified[].by`, `sources[].author`):
 
@@ -193,6 +195,7 @@ After adding or revising concepts under `.agents/kb/`:
    - Filename is not reserved.
    - `sources[].resource` present when `sources` is used.
    - `generated.by` uses actor convention when `generated` is present.
+   - Timestamp-valued keys, when present, use the UTC-instant form in Step 4.
    - Footnote labels match `sources[].id` when footnotes are used.
 3. Present the file path and a short summary to the user.
 

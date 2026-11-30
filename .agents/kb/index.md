@@ -25,3 +25,14 @@ Progressive disclosure listing for `.agents/kb/` — an [OKF v0.2](./okf.md) Kno
 
 * [BEAM / Elixir / Phoenix stack](./beam-elixir-stack.md) - Optional BEAM/Elixir stack reference: baseline libraries, `apps/` layout, testing, releases, clustering, observability.
 * [Tauri 2](./tauri-2.md) - Optional Rust/JS + Tauri stack playbook: desktop host capabilities, IPC, plugins, testing, and distribution (stable major 2).
+
+# Reference specifications
+
+* [C2PA (Content Credentials)](./c2pa.md) - Manifest lifecycle, assertions, validation states, trust model, and UX obligations for Content Credentials.
+* [DCMI Metadata Terms](./dcmi-terms.md) - Dublin Core properties, classes, encoding schemes, and type vocabulary.
+* [IETF RFC Style Guide](./ietf-rfc-style-rules.md) - Formatting, structure, and style rules for IETF RFC documents.
+* [JSON-LD 1.1](./json-ld.md) - Keywords, data model, conformance rules, container types, and security considerations.
+* [Oxford Common File Layout (OCFL) 1.1](./ocfl.md) - Object layout, inventory, digests, storage roots, versioning, and S3-compatible object store mapping.
+* [PROV-O](./prov-o.md) - W3C provenance ontology: classes, properties, and the qualification pattern.
+* [Schema.org](./schema-org.md) - Structured data type system, data model, serialisation formats, and type hierarchy.
+* [SKOS](./skos.md) - Classes, properties, constraints, and mapping vocabulary for knowledge organization systems.
