@@ -1,59 +1,30 @@
 ---
-name: BEAM/Elixir Project Initialization
-description: Initialize a new BEAM/Elixir (Phoenix) project with best practice root directory structure, apps/ isolation, ExUnit, Allure reporting, QA tooling, and the observability compose stack.
-allowed-tools:
-  - code_interpreter
-references:
-  - ../../kb/beam-elixir-stack.md
-copyright: Pieter Van Garderen (2026)
+name: init-beam-elixir
+description: Initializes a new BEAM/Elixir (Phoenix) project with the root directory structure, apps/ isolation, ExUnit, Allure reporting, QA tooling and the observability compose stack. Use when asked to initialize, scaffold or bootstrap an Elixir, Phoenix or OTP project, or when the PRD selects the BEAM/Elixir stack.
 license: MIT
+allowed-tools: code_interpreter
+metadata:
+  title: "BEAM/Elixir Project Initialization"
+  copyright: "Pieter Van Garderen (2026)"
 ---
 
 # BEAM/Elixir Project Initialization
 
 This skill guides the AI agent to initialize a new BEAM/Elixir project with the optimal directory structure dictated by the OTP (Open Telecom Platform) framework. It defines a generic Phoenix baseline. Anything beyond that baseline is added only when the PRD or an ADR requires it.
 
-For stack background (OTP conventions, distribution, job processing, tooling trade-offs), load [`.agents/kb/beam-elixir-stack.md`](../../kb/beam-elixir-stack.md) before starting.
+For stack background (OTP conventions, distribution, job processing, tooling trade-offs), load [references/beam-elixir-stack.md](references/beam-elixir-stack.md) before starting.
 
 ## Step 1: Scaffold the Root Directory Structure
 
 When scaffolding a new project, you MUST create the following directory structure at the root, while keeping all the files and folders that are currently also in the root directory.
 
-Each BEAM application (or umbrella project) lives under `apps/<app>/`, fully independent of the others (i.e., run `mix phx.new my_app` inside `apps/`). There is **no root `mix.exs`**. This complies with the "No Language Tooling at Root" rule in [`workspace-boundaries.md`](../../rules/workspace-boundaries.md).
+Each BEAM application (or umbrella project) lives under `apps/<app>/`, fully independent of the others (i.e., run `mix phx.new my_app` inside `apps/`). There is **no root `mix.exs`**. This complies with the "No Language Tooling at Root" rule in `.agents/rules/workspace-boundaries.md`.
 
-```text
-project-root/
-├── .github/
-│   └── workflows/    # CI pipelines (test, QA, release builds)
-├── docker-compose.yml
-├── .env
-├── resources/
-│   ├── product-vision.md
-│   └── prd.md        # Global Product Requirements Document
-├── apps/
-│   └── my_app/
-│       ├── config/
-│       ├── include/
-│       ├── lib/
-│       ├── priv/
-│       ├── test/
-│       │   ├── unit/
-│       │   ├── integration/
-│       │   ├── ui/
-│       │   ├── features/
-│       │   ├── performance/
-│       │   └── allure-results/
-│       ├── resources/
-│       │   └── srs.md    # Local Software Requirements Specification linked to PRD
-│       ├── mix.exs
-│       └── mix.lock
-└── README.md
-```
+The directory tree is in [references/directory-structure.md](references/directory-structure.md). Read it and create exactly that structure.
 
 The following are **optional** and are added only when the PRD or an ADR calls for them:
 
 - `terraform/` and `ansible/` for infrastructure provisioning and release deployment.
-- Multi-architecture release pipelines in `.github/workflows/`.
 - An AI PR reviewer configuration file at the root (vendor per ADR).
 
 Use appropriate Mix commands (`mix phx.new` or `mix new`) and ensure the generation targets a subdirectory within `apps/` (e.g. `apps/my_app/`), rather than the repository root. **CRITICAL: When scaffolding any new service or web module within the `/apps` directory, you MUST explicitly hardcode a unique HTTP port for its development server (e.g. `config/dev.exs`) by scanning the repository's existing applications and incrementing exactly +1 to ensure no two workspaces ever clash on the same port locally.** 
@@ -72,7 +43,7 @@ Every BEAM/Elixir project MUST adhere rigidly to a Monorepo Requirements Enginee
    ---
    ```
 4. **Line-by-Line Traceability:** Every requirement definition in an `srs.md` MUST explicitly link back to its parent requirement in `resources/prd.md` using relative markdown links (e.g., `[PRD F-001](../../../resources/prd.md#f-001-example)`).
-5. **Active Sync Enforcement:** The agent MUST strictly adhere to the [`sync-logic.md`](../../rules/sync-logic.md) rule. If an architecture change happens in one app's `srs.md`, the agent MUST trace upward and update `resources/prd.md`, or laterally update other apps' `srs.md` if the change breaches an API boundary.
+5. **Active Sync Enforcement:** The agent MUST strictly adhere to the `.agents/rules/sync-logic.md` rule. If an architecture change happens in one app's `srs.md`, the agent MUST trace upward and update `resources/prd.md`, or laterally update other apps' `srs.md` if the change breaches an API boundary.
 
 ## Step 3: Enforce Distributed Methods & Orchestration
 
@@ -118,46 +89,12 @@ Do not add these by default. Each one needs an ADR justifying it.
 
 Create and populate the `apps/README.md` file to explain the application directory structure. Use the following verbatim text:
 
-The best practice for structuring a BEAM project—whether written in Erlang or Elixir—is strictly dictated by the OTP (Open Telecom Platform) framework. Because the BEAM ecosystem expects code to be bundled as self-contained OTP applications, following standard directory layouts ensures compatibility with community build tools, releases, and hot code swapping mechanisms.
-
-While Elixir modernizes some of the naming conventions (like using lib/ instead of src/), the underlying architecture remains identical. This is the standard, best-practice directory layout for a modern BEAM/Elixir project:
-
-```text
-project-root/
-├── docker-compose.yml       # Orchestrates the observability stack and databases
-├── .env                     # Secure storage for environment variables (DB credentials, API keys)
-├── apps/
-│   └── my_app/
-│       ├── config/       # Application configuration files (e.g., test.exs, dev.exs)
-│       ├── include/      # Public header files (.hrl) required by other applications
-│       ├── lib/          # Main Elixir source code (or src/ for Erlang .erl files)
-│       ├── priv/         # Non-BEAM specific files (executables, static assets)
-│       ├── resources/    # App-level SRS and implementation plan
-│       ├── test/         # Consolidated testing infrastructure
-│       │   ├── unit/        
-│       │   ├── integration/ 
-│       │   ├── ui/          
-│       │   ├── features/    
-│       │   ├── performance/ 
-│       │   └── allure-results/
-│       ├── mix.exs       # Elixir project configuration and dependencies list
-│       └── mix.lock      # Locked versions of dependencies
-└── README.md     # Explains this directory structure
-```
-
-When writing or configuring code for this stack, you must adhere to the following principles:
-
-**`apps/my_app/`:** In this monorepo structure, backend and frontend Phoenix code is grouped as a standalone OTP application nestled inside `apps/`. It maintains its own `config/`, `lib/`, `deps/`, `test/`, and `mix.exs` completely independent of the global project root. There is no root `mix.exs`.
-**`lib/`**: Contains all main source code logic and context boundaries.
-**Infrastructure Orchestration**: A `docker-compose.yml` file sits in the global project root. BEAM apps natively run via their local Mix environments. This compose file is responsible for orchestrating the centralized logging stack and local databases without containerizing the Elixir application itself.
-**Testing Taxonomy**: Every app shares a comprehensive testing architecture supporting `unit/`, `integration/`, `ui/`, BDD `features/`, `performance/`, and standardized `allure-results/` test reporting. Test databases and artifacts are scoped to the application, not system-wide.
-**Isolated Testing & Linting**: All cache directories and reporting suites MUST run and output within their local workspace directory (e.g. `apps/my_app/test/`) instead of the shared repository root.
-**Centralized Logging / Observability**: All applications must route logs as unbuffered event streams exclusively to `stdout`. The ecosystem relies on a centralized observability stack (Promtail, Loki, Redpanda, Prometheus, Grafana) orchestrated via `docker-compose` to capture and index these logs, strictly forbidding local file logging.
+The text is in [assets/apps-readme.md](assets/apps-readme.md). Read that file and use its content.
 
 ## Step 6: Configure Testing Frameworks
 
 ### 1. BDD Feature-Driven Development Standard
-To maintain BDD functionality, use the Elixir-native `Wallaby.Feature` macro (or PhoenixTest) atop ExUnit. Traditional Gherkin parser libraries (like WhiteBread or Cabbage) are not maintained for current Elixir versions; avoid them. Instead of `.feature` text files, write native Elixir scenarios in `test/features/` to maintain ecosystem compatibility while generating Allure test reports. Use the [`feature-writer`](../feature-writer/SKILL-feature-writer.md) skill to translate SRS requirements into these scenarios.
+To maintain BDD functionality, use the Elixir-native `Wallaby.Feature` macro (or PhoenixTest) atop ExUnit. Traditional Gherkin parser libraries (like WhiteBread or Cabbage) are not maintained for current Elixir versions; avoid them. Instead of `.feature` text files, write native Elixir scenarios in `test/features/` to maintain ecosystem compatibility while generating Allure test reports. Use the `feature-writer` skill to translate SRS requirements into these scenarios.
 
 ### 2. Test Artifact Isolation and Reporting
 To guarantee clean project roots, all test-generated artifacts MUST be collapsed into the idiomatic Elixir `test/` directory.
@@ -218,100 +155,17 @@ Elixir has robust built-in standards for documentation. You must configure the p
 
 Create a `.agents/rules/docs-enforce.md` file that contains the following verbatim content:
 
----
-description: Ensure all code is comprehensively documented using Elixir's native documentation attributes.
----
-
-# Inline Documentation Enforcement
-
-**Purpose:** This rule dictates how an AI agent MUST document the codebase to satisfy the Inline Documentation Mandate in `AGENTS.md`.
-
-## Active Enforcement
-
-Before declaring any coding task "complete" or writing tests, the agent MUST verify that the following components include verbose inline documentation that clearly explains their function and intended usage:
-
-1.  **ALL** Modules (using `@moduledoc`)
-2.  **ALL** Public Functions and Macros (using `@doc`)
-3.  **ALL** Complex or non-obvious private functions / code blocks (using inline `#` comments)
-
-### Elixir (Backend) Standards
-The agent MUST use standard Elixir documentation attributes. These attributes expect Markdown strings and MUST be placed immediately before the module/function definition.
-These attributes MUST be parseable by `ex_doc` to generate the final developer documentation site.
-
-### Javascript/CSS (Frontend) Standards
-For custom frontend scripts in `assets/`, the agent MUST use standard `JSDoc` syntax (using `/** ... */`) for all functions and logic blocks.
-
-*Failure to document code according to these standards violates the core AGENTS.md manifesto.*
+The text is in [assets/docs-enforce.md](assets/docs-enforce.md). Read that file and use its content.
 
 ## Step 9: Generate QA and Linting Rule
 
 Create a `.agents/rules/qa-enforce.md` file that contains the following verbatim content:
 
----
-description: Ensure all code is cleanly formatted, passes typing, boundary, and security checks before testing or committing.
----
-
-# Parallel QA Execution and Linting Enforcement
-
-**Purpose:** This rule dictates the exact QA pipeline and CLI commands that an AI agent MUST execute to validate both the Elixir backend codebase (typing, style, boundary isolation, security) and Javascript frontend assets.
-
-## Active Enforcement
-
-Before executing any test suite, or before declaring a coding task "complete", the agent MUST successfully execute the QA checks in the following parallel execution strategy (or enforce them sequentially, ensuring all pass):
-
-### 1. Enforce Backend Formatting (Elixir & HEEx)
-```bash
-mix format --check-formatted
-```
-*If this fails:* Auto-fix the issues with `mix format`.
-
-### 2. Style and Security Checks (Credo & Sobelow)
-* **Credo:** Checks code style and idiomatic design smells.
-```bash
-mix credo --strict
-```
-* **Sobelow:** Checks for web security vulnerabilities (XSS, insecure uploads, etc.).
-```bash
-mix sobelow
-```
-*If these fail:* Read the output, modify the offending code to align with style/security standards.
-
-### 3. Type Safety Validation (Dialyzer)
-* **Dialyzer:** Builds/checks the PLT (Persistent Lookup Table) to ensure type safety.
-```bash
-mix dialyzer
-```
-*If this fails:* Proactively fix type mismatches or incorrect `@spec` definitions.
-
-### 4. Encapsulation Verification (Boundary)
-* **Boundary:** Runs as a Mix compiler and reports cross-boundary calls as warnings.
-```bash
-mix compile --warnings-as-errors
-```
-*If this fails:* Expose the required function via a public API or correct the unauthorized cross-module call.
-
-### 5. Format and Lint Frontend Assets
-Navigate to the Phoenix assets directory (e.g., `apps/my_app/assets/`) and run the Javascript/CSS formatters and linters:
-```bash
-npx prettier --write .
-npx eslint . --fix
-```
-
-## Agent Resolution Mandate and Strict Testing
-
-If any QA analyzers, linters, or formatters return a non-zero exit code, the agent **MUST NOT** proceed to testing or committing.
-
-The agent MUST:
-1. Review the specific CLI output of the failing QA tools.
-2. Formulate a plan to fix the code logic causing the violations.
-3. Apply the fixes.
-4. Rerun all failing checks until everything resolves cleanly.
-
-**Testing Strictness:** The agent MUST run `mix test` ONLY IF all the above QA checks pass successfully.
+The text is in [assets/qa-enforce.md](assets/qa-enforce.md). Read that file and use its content.
 
 ## Step 10: Generate Architecture Decision Records (ADRs)
 
-Use the [`adr-formatting.md`](../../rules/adr-formatting.md) rule to write ADRs to the `resources/architecture/ADRs/` directory. Be sure to include separate ADRs specifically for the choice of:
+Use the `.agents/rules/adr-formatting.md` rule to write ADRs to the `resources/architecture/ADRs/` directory. Be sure to include separate ADRs specifically for the choice of:
 1) Test runners and reporting frameworks (ExUnit, Wallaby/PhoenixTest, `junit_formatter` + Allure).
 2) Inline code docs generators.
 3) Parallel QA execution tools, coding style standards, and static typing tooling (including Credo, Dialyzer, and Sobelow).
@@ -325,32 +179,7 @@ If any optional items from Step 3 or Step 4 are adopted, also write an ADR for e
 
 The root directory already contains a `.gitignore` file. You MUST strictly append the following lines to it to ensure proper exclusion of test artifacts, dependency caches, and selective tracking for test directories across the monorepo:
 
-```text
-# Test reports & artifacts
-**/artifacts/
-**/coverage/
-**/playwright-report/
-**/allure-results/
-**/allure-report/
-**/test/wallaby_screenshots/
-
-# Dependency directories
-**/deps/
-**/_build/
-**/ebin/
-**/doc/
-*.beam
-
-# Scratch files and transient tests
-**/test-card.js
-**/screenshot.spec.js
-
-# Allow selective tracking in test/
-**/test/*
-!**/test/features/
-!**/test/support/
-!**/test/README.md
-```
+The content is in [assets/gitignore-additions.txt](assets/gitignore-additions.txt). Read that file and use its content.
 
 ## Step 12: Configure Observability Configurations
 
@@ -366,3 +195,9 @@ When initializing the observability stack, you MUST ensure that the raw configur
 1. **Insert** platform-agnostic Elixir/Erlang installation instructions into the top of the `README.md` file (e.g., referencing official guides or version managers like `asdf`, `mise`, etc.) to ensure a zero-friction setup for new developers. **CRITICAL: You MUST NOT delete or overwrite any existing content in the `README.md` file when adding this section.**
 2. **Update** the `## Run tests` section (or append one if it doesn't exist) in the `README.md` in the project's root directory with instructions on how to execute each respective test suites, including which directories to run them from, where to find their raw results and how to get an overview of all test results in a tool like Allure. If Playwright is used, you MUST also explicitly instruct the user to run `npx playwright install` within their frontend setup routines so they download the necessary end-to-end testing browsers. **CRITICAL: You MUST NOT delete or overwrite any existing unrelated content in the `README.md` file when updating this section.**
 3. **Update** the `## View logs` section (located under `# Setup Development Environment`) in the root `README.md` with explicit instructions on how to install/spin up the centralized logging tools (Loki, Redpanda, Promtail, Prometheus, Grafana) via `docker-compose`, and how to access the Grafana UI locally.
+
+## Bundled references
+
+- [references/beam-elixir-stack.md](references/beam-elixir-stack.md): OTP conventions, distribution, job processing and tooling trade-offs. Read it before Step 1.
+
+Each file above is a copy of the knowledge base concept with the same filename in `.agents/kb/`, bundled so this skill works on its own. The knowledge base file is the source of truth: when it changes, copy it here again.

@@ -25,7 +25,7 @@ domain: Version Control, Standards
 
 # Conventional Commits 1.0.0
 
-**Purpose:** This document defines the exact formatting required for all Git commit messages in this project. It ensures a standardized, parsable, and clean history. All AI agents MUST format their commits according to this specification.
+**Purpose:** This document defines the exact formatting required for all Git commit messages in this project. It ensures a standardized, parsable, and clean history. All AI agents MUST format their commits according to this specification.[^cc-spec]
 
 ## Core Structure
 
@@ -72,3 +72,5 @@ If a commit introduces a breaking API change (correlates with a MAJOR release), 
 *   `feat(auth): add password reset endpoint`
 *   `test: add Gherkin scenario for user login`
 *   `fix!: drop support for older SQLite schemas`
+
+[^cc-spec]: Conventional Commits 1.0.0

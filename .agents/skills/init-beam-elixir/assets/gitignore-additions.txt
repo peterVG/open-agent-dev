@@ -1,0 +1,24 @@
+# Test reports & artifacts
+**/artifacts/
+**/coverage/
+**/playwright-report/
+**/allure-results/
+**/allure-report/
+**/test/wallaby_screenshots/
+
+# Dependency directories
+**/deps/
+**/_build/
+**/ebin/
+**/doc/
+*.beam
+
+# Scratch files and transient tests
+**/test-card.js
+**/screenshot.spec.js
+
+# Allow selective tracking in test/
+**/test/*
+!**/test/features/
+!**/test/support/
+!**/test/README.md

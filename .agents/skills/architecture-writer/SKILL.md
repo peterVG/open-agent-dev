@@ -1,11 +1,11 @@
 ---
-name: Architecture Writer
-description: Reads PRD, SRS, current codebase, and ADRs to synthesize a top-level ISO 42010 System Architecture Document.
-allowed-tools:
-  - file_system
-  - code_interpreter
-copyright: Pieter Van Garderen (2026)
+name: architecture-writer
+description: Synthesizes the PRD, SRS, ADRs and the current codebase into a top-level ISO 42010 system architecture document (resources/architecture.md) with Mermaid diagrams. Use when asked to generate or update an architecture document, map or document the system, at the final handoff phase of an implementation plan, or after merges that change the tech stack, components or infrastructure.
 license: MIT
+allowed-tools: file_system code_interpreter
+metadata:
+  title: "Architecture Writer"
+  copyright: "Pieter Van Garderen (2026)"
 ---
 
 # Architecture Writer Skill
@@ -89,3 +89,9 @@ Then confirm that every relative link in the saved file points to an existing fi
 - ✅ Explicitly cites the project ADRs in the Technology Decisions Summary table.
 - ✅ Every relative link resolves from `resources/architecture.md` (no leftover template-relative `../` links).
 - ✅ Strictly reflects the _actual_ codebase state at the time of execution.
+
+## Bundled references
+
+- [references/iso-42010-adr.md](references/iso-42010-adr.md): the ISO/IEC/IEEE 42010 information items every ADR carries. Read it before aggregating ADRs in Step 4.
+
+Each file above is a copy of the knowledge base concept with the same filename in `.agents/kb/`, bundled so this skill works on its own. The knowledge base file is the source of truth: when it changes, copy it here again.

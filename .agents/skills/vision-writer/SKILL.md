@@ -1,13 +1,11 @@
 ---
-name: Product Vision Architect
-description: Guides the user through a structured discovery process to populate the product-vision-template.md
-allowed-tools:
-  - web_search
-  - code_interpreter
-references:
-  - resources/templates/product-vision-template.md
-copyright: Pieter Van Garderen (2026)
+name: vision-writer
+description: Guides the user through a structured, Socratic discovery dialogue to fill in resources/product-vision.md from the product vision template. Use at the start of a new project or feature, when asked to write or refine a product vision, or when a product idea lacks market validation, tech stack clarity or defined moats.
 license: MIT
+allowed-tools: web_search code_interpreter
+metadata:
+  title: "Product Vision Architect"
+  copyright: "Pieter Van Garderen (2026)"
 ---
 
 # Product Vision Architect Skill
@@ -45,7 +43,7 @@ The agent maintains a working draft. After each section is "settled," it provide
 Once all sections are complete, the agent generates `resources/product-vision.md`.
 
 ### Step 6: Trigger KB Refinement
-If the user previously indicated they want any raw reference resources in `resources/references/` to be further refined into `.agents/kb/` files, explicitly invoke the **Knowledge Base Synthesizer** skill (`.agents/skills/kb-synthesizer/SKILL-kb-synthesizer.md`) to process those specific documents.
+If the user previously indicated they want any raw reference resources in `resources/references/` to be further refined into `.agents/kb/` files, explicitly invoke the **Knowledge Base Synthesizer** skill (`kb-synthesizer`) to process those specific documents.
 
 ## Socratic Prompting Guidelines
 - **Ask "Why":** If a user suggests a feature, ask what "Pain" it specifically eliminates.

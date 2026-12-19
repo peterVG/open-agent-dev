@@ -1,13 +1,11 @@
 ---
-name: SRS Writer
-description: Creates Software Requirements Specification from PRD, technical references, and UI mockups
-allowed-tools:
-  - web_search
-  - code_interpreter
-references:
-  - resources/ui-mockups/
-copyright: Pieter Van Garderen (2026)
+name: srs-writer
+description: Creates a Software Requirements Specification (SRS) from the PRD, technical references and UI mockups, with RFC 2119 wording and PRD traceability. Use when asked to generate or update an SRS, or to translate PRD business requirements into technical specifications.
 license: MIT
+allowed-tools: web_search code_interpreter
+metadata:
+  title: "SRS Writer"
+  copyright: "Pieter Van Garderen (2026)"
 ---
 
 # SRS Generator Skill
@@ -39,7 +37,7 @@ AGENT: [Identifies core features and business requirements]
 
 ### Step 2: Load Technical References
 ```
-AGENT: [Loads @.agents/kb/rfc-2119-req-terms.md and @.agents/kb/iso-29148-srs.md for standards definitions]
+AGENT: [Loads references/rfc-2119-req-terms.md and references/iso-29148-srs.md for standards definitions]
 AGENT: [Loads relevant reference files from the @resources/references/ folder]
 AGENT: [Now has deep technical grounding]
 ```
@@ -188,7 +186,7 @@ AGENT: [Loads @resources/references for technical specifications and context]
 AGENT: [Reads @resources/ui-mockups/ and converts UI features and look-and-feel into testable SRS requirements]
 AGENT: [Uses web_search to verify current library versions]
 AGENT: [Creates resources/srs.md with accurate technical specifications]
-AGENT: [Activates the feature-writer skill (../feature-writer/SKILL-feature-writer.md)]
+AGENT: [Activates the feature-writer skill]
 AGENT: [Creates BDD feature scenarios in each app's stack-specific features folder for each unique requirement in resources/srs.md and resources/prd.md]
 ```
 
@@ -204,3 +202,10 @@ A well-generated SRS should:
 - ✅ Validate costs/performance with executable scripts
 - ✅ Follow principles from AGENTS.md
 - ✅ Guarantee full forward-traceability without data loss from the primary PRD and from UI mockups
+
+## Bundled references
+
+- [references/rfc-2119-req-terms.md](references/rfc-2119-req-terms.md): the RFC 2119 requirement keywords. Loaded in Step 2.
+- [references/iso-29148-srs.md](references/iso-29148-srs.md): the ISO/IEC/IEEE 29148 quality criteria for an SRS. Loaded in Step 2.
+
+Each file above is a copy of the knowledge base concept with the same filename in `.agents/kb/`, bundled so this skill works on its own. The knowledge base file is the source of truth: when it changes, copy it here again.

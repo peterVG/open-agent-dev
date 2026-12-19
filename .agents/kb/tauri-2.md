@@ -18,8 +18,8 @@ status: stable
 generated:
   by: process:kb-synthesizer
   at: '2026-09-16T22:38:58Z'
-stale_after: '2026-09-30'
-spec-version: '0.2'
+stale_after: '2026-09-30T00:00:00Z'
+spec-version: '2.11.5'
 research-as-of: '2026-09-16'
 scope:
   platforms:
@@ -49,7 +49,7 @@ validation:
   example-status: Original illustrative examples; integrate and test in the actual project.
 sources:
 - id: okf
-  resource: .agents/kb/okf.md
+  resource: ./okf.md
   title: Open Knowledge Format (OKF) 0.2 — Technical Reference (project KB concept)
 - id: versions
   resource: https://v2.tauri.app/release/

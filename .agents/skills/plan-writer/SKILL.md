@@ -1,10 +1,11 @@
 ---
-name: Implementation Plan Writer
-description: Generates an interactive, traceable implementation plan based on PRD, SRS, and Gherkin files
-allowed-tools:
-  - code_interpreter
-copyright: Pieter Van Garderen (2026)
+name: plan-writer
+description: Generates an interactive, traceable, phased implementation plan with checkbox tasks from the PRD, SRS and BDD feature files. Use when asked to generate or update an implementation plan, or to break agreed requirements down into actionable developer tasks.
 license: MIT
+allowed-tools: code_interpreter
+metadata:
+  title: "Implementation Plan Writer"
+  copyright: "Pieter Van Garderen (2026)"
 ---
 
 # Implementation Plan Writer Skill

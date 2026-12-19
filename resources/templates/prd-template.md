@@ -86,8 +86,8 @@
 <!--
 Next steps after the PRD is reviewed (remove this comment from the finished PRD):
 1. Review and refine resources/prd.md.
-2. Generate the SRS with the srs-writer skill (.agents/skills/srs-writer/SKILL-srs-writer.md), based on resources/prd.md.
-3. Write BDD feature files with the feature-writer skill (.agents/skills/feature-writer/SKILL-feature-writer.md).
-4. Generate the implementation plan with the plan-writer skill (.agents/skills/plan-writer/SKILL-plan-writer.md), based on resources/prd.md and resources/srs.md.
-This template is filled in by the prd-writer skill (.agents/skills/prd-writer/SKILL-prd-writer.md), which also maps the AGENTS.md principles to PRD sections.
+2. Generate the SRS with the srs-writer skill (.agents/skills/srs-writer/SKILL.md), based on resources/prd.md.
+3. Write BDD feature files with the feature-writer skill (.agents/skills/feature-writer/SKILL.md).
+4. Generate the implementation plan with the plan-writer skill (.agents/skills/plan-writer/SKILL.md), based on resources/prd.md and resources/srs.md.
+This template is filled in by the prd-writer skill (.agents/skills/prd-writer/SKILL.md), which also maps the AGENTS.md principles to PRD sections.
 -->
