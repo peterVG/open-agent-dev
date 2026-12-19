@@ -2,8 +2,6 @@
 
 ```text
 project-root/
-├── .github/
-│   └── workflows/    # CI pipelines (test, QA, release builds)
 ├── docker-compose.yml
 ├── .env
 ├── resources/
