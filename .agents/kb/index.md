@@ -13,7 +13,7 @@ Progressive disclosure listing for `.agents/kb/` — an [OKF v0.2](./okf.md) Kno
 
 # Project standards
 
-* [Agent Skills 1.0](./agent-skills-1.0.md) - Progressive disclosure, vendor neutrality, multi-tool support.
+* [Agent Skills 1.0](./agent-skills-1.0.md) - The SKILL.md format, frontmatter fields, progressive disclosure budgets, file reference rules and the conformance checklist for skills.
 * [Conventional Commits 1.0.0](./conventional-commits.md) - Required Git commit message format.
 * [RFC 2119 requirement keywords](./rfc-2119-req-terms.md) - MUST / SHOULD / MAY for PRDs and SRS.
 * [RFC 3339 date and time](./rfc-3339-date-and-time.md) - Internet timestamps; UTC default.

@@ -46,7 +46,7 @@ If this is a product for a non-profit project, use the [alternate template](./re
 
 If you want AI Agent assistance to write the product vision document, you can invoke the bundled skill:
 ```text
-@AGENTS.md Use the @.agents/skills/vision-writer/SKILL-vision-writer.md skill to write resources/product-vision.md. I want to build [XYZ]. Refer to the @.agents/kb/ folder for any relevant background information.
+@AGENTS.md Use the @.agents/skills/vision-writer/SKILL.md skill to write resources/product-vision.md. I want to build [XYZ]. Refer to the @.agents/kb/ folder for any relevant background information.
 ```
 
 ## Create a Product Requirements Document
@@ -61,16 +61,16 @@ Review and revise `resources/prd.md` as needed. Check the [PRD template](./resou
 Open Agent Dev currently ships initialization skills and pre-commit gates for the Python/JavaScript, Rust/JavaScript, and BEAM/Elixir tech stacks. Pick the skill that matches the stack decisions in your PRD.
 
 ```text
-@AGENTS.md Initialize the project using the @.agents/skills/init-beam-elixir/SKILL-init-beam-elixir.md skill, the technical stack decisions in @resources/prd.md and the principles in the AGENTS.md file.
+@AGENTS.md Initialize the project using the @.agents/skills/init-beam-elixir/SKILL.md skill, the technical stack decisions in @resources/prd.md and the principles in the AGENTS.md file.
 ```
 OR
 ```text
-@AGENTS.md Initialize the project using the @.agents/skills/init-rust-js/SKILL-init-rust-js.md skill, the technical stack decisions in @resources/prd.md and the principles in the AGENTS.md file.
+@AGENTS.md Initialize the project using the @.agents/skills/init-rust-js/SKILL.md skill, the technical stack decisions in @resources/prd.md and the principles in the AGENTS.md file.
 ```
 OR
 
 ```text
-@AGENTS.md Initialize the project using the @.agents/skills/init-python-js/SKILL-init-python-js.md skill, the technical stack decisions in @resources/prd.md and the principles in the AGENTS.md file.
+@AGENTS.md Initialize the project using the @.agents/skills/init-python-js/SKILL.md skill, the technical stack decisions in @resources/prd.md and the principles in the AGENTS.md file.
 ```
 
 ## Add UI mockups and examples

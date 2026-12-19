@@ -23,7 +23,7 @@ domain: Agent Framework, Documentation
 # Knowledge Base (`.agents/kb`)
 
 
-**OKF bundle:** This directory is an [Open Knowledge Format (OKF) v0.2](./okf.md) Knowledge Bundle.[^okf-kb] Browse concepts via [index.md](./index.md). Every concept file (except reserved `index.md` / `log.md`) MUST have YAML frontmatter with a non-empty `type`. New entries MUST be written using the [kb-synthesizer](../skills/kb-synthesizer/SKILL-kb-synthesizer.md) skill.
+**OKF bundle:** This directory is an [Open Knowledge Format (OKF) v0.2](./okf.md) Knowledge Bundle.[^okf-kb] Browse concepts via [index.md](./index.md). Every concept file (except reserved `index.md` / `log.md`) MUST have YAML frontmatter with a non-empty `type`. New entries MUST be written using the [kb-synthesizer](../skills/kb-synthesizer/SKILL.md) skill.
 
 This directory contains **synthesized domain knowledge** optimized for AI agent conceptual understanding and project conventions.
 

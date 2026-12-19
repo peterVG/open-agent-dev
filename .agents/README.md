@@ -13,7 +13,7 @@ This template follows the **Agent Skills 1.0 specification** (see [agent-skills-
 │   ├── srs-writer/              # Software Requirements Specification drafting
 │   ├── architecture-writer/     # ISO 42010 system architecture document
 │   ├── feature-writer/          # BDD / Gherkin feature files
-│   │   └── SKILL-feature-writer.md  # Skill instructions (YAML + Markdown)
+│   │   └── SKILL.md             # Skill instructions (YAML frontmatter + Markdown)
 │   ├── plan-writer/             # Implementation plans
 │   ├── kb-synthesizer/          # OKF knowledge-base concepts in kb/
 │   ├── init-python-js/          # Python/JS stack initialization
@@ -42,7 +42,7 @@ The `.agents/` directory is the convention used by this template, following Agen
 ### 1. Skills (`.agents/skills/`)
 **Reusable capabilities** that can be activated when needed.
 
-**Example:** [`skills/feature-writer/SKILL-feature-writer.md`](./skills/feature-writer/SKILL-feature-writer.md)
+**Example:** [`skills/feature-writer/SKILL.md`](./skills/feature-writer/SKILL.md)
 - Translates SRS requirements into Gherkin scenarios
 - Activated when the user asks for BDD feature files or Gherkin scenarios
 - Can be copied to other projects
@@ -63,7 +63,7 @@ The `.agents/` directory is the convention used by this template, following Agen
 ### 4. References (`resources/references/`)
 **Raw technical specifications** for progressive disclosure.
 - Contains deep API specs, protocol whitepapers, or large technical documents.
-- Loaded *only* when a specific Skill explicitly requests it via its YAML frontmatter, saving tokens and improving accuracy for low-level tasks.
+- Loaded *only* when a specific Skill's instructions call for it, saving tokens and improving accuracy for low-level tasks.
 
 ### 5. Scripts (`.agents/scripts/`)
 **Task-specific helper scripts** that the AI agent can run using its shell or code-execution tool.
@@ -78,7 +78,12 @@ Each skill follows this structure:
 ```markdown
 ---
 name: skill-name
-description: Brief description of what this skill does
+description: What this skill does. Use when [the requests and situations that should activate it].
+license: MIT
+allowed-tools: web_search code_interpreter
+metadata:
+  title: "Skill Name"
+  copyright: "Owner (Year)"
 ---
 
 # Skill Name
@@ -92,6 +97,8 @@ description: Brief description of what this skill does
 ## Instructions
 [Detailed guidance for the AI agent]
 ```
+
+The file MUST be named `SKILL.md`, and `name` MUST equal the directory name (lowercase letters, digits and hyphens). The frontmatter fields, size budgets, file reference rules and the conformance checklist are in [agent-skills-1.0.md](./kb/agent-skills-1.0.md).
 
 ## Compatibility Matrix
 
@@ -123,14 +130,15 @@ Then update all references in your documentation from `.agent/` to `.agents/`.
 ## Creating New Skills
 
 1. Create a directory: `.agents/skills/<name>/`
-2. Add `SKILL-<name>.md` with YAML frontmatter (this repository's naming convention)
-3. (Optional) Add `assets/` for templates or examples
-4. Reference in documentation
+2. Add `SKILL.md` with YAML frontmatter; set `name` to the directory name
+3. (Optional) Add `references/` for documentation loaded on demand, `assets/` for templates, and `scripts/` for executable code
+4. Check the skill against the conformance checklist in [agent-skills-1.0.md](./kb/agent-skills-1.0.md)
+5. Reference in documentation
 
 **Example:**
 ```
 .agents/skills/api-generator/
-├── SKILL-api-generator.md
+├── SKILL.md
 └── assets/
     └── openapi-template.yaml
 ```

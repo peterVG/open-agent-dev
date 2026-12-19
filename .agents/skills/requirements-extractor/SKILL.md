@@ -1,10 +1,11 @@
 ---
-name: Requirements Extractor
-description: Extracts functional and user requirements from technical and domain reference documents.
-allowed-tools:
-  - code_interpreter
-copyright: Pieter Van Garderen (2026)
+name: requirements-extractor
+description: Extracts functional, non-functional and user requirements from standards, laws, regulations and technical reference documents in resources/references/, each with a source citation. Use when asked to parse reference material for requirements, or when the prd-writer skill needs requirements pulled from reference documents.
 license: MIT
+allowed-tools: code_interpreter
+metadata:
+  title: "Requirements Extractor"
+  copyright: "Pieter Van Garderen (2026)"
 ---
 
 # Requirements Extractor Skill

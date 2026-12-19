@@ -1,10 +1,11 @@
 ---
-name: Feature Writer
-description: Translates SRS requirements into executable BDD feature scenarios based on the initialized tech stack
-allowed-tools:
-  - code_interpreter
-copyright: Pieter Van Garderen (2026)
+name: feature-writer
+description: Translates SRS and PRD requirements into traceable BDD feature scenarios (Gherkin .feature files or the stack-native equivalent) for the app's detected tech stack. Use when asked to draft Gherkin scenarios, write BDD feature files or acceptance tests, or turn SRS requirements into behavioural specifications.
 license: MIT
+allowed-tools: code_interpreter
+metadata:
+  title: "Feature Writer"
+  copyright: "Pieter Van Garderen (2026)"
 ---
 
 # Feature Writer Skill

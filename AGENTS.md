@@ -65,6 +65,7 @@
 
 - **Active Enforcement:** This principle is tactically enforced on all AI agents via the instructions in [links-enforce.md](./.agents/rules/links-enforce.md).
 - **Strictly Relative Links:** Anytime an AI agent generates documenting artifacts, readmes, technical specs, or logs that cross-reference another file in this project, it MUST use standard Markdown relative linking (e.g., `[PRD](../prd.md)` or `[Task 1.1](./tasks/Task-1.1-Plan.md)`).
+- **Skill Files Stay Inside The Skill:** Files under `.agents/skills/<name>/` follow the Agent Skills specification ([agent-skills-1.0.md](./.agents/kb/agent-skills-1.0.md)). A Markdown link in a skill MUST be a path relative to the skill root and MUST NOT leave the skill directory. A skill that needs a knowledge base concept bundles a copy in its own `references/` directory and links to the copy. A skill names a repository rule, another skill, or a project document by its repository path or skill name in code formatting (e.g., `` `.agents/rules/sync-logic.md` ``, `` `feature-writer` ``) instead of linking to it.
 - **Prohibited Absolute Paths:** The agent MUST NEVER write absolute file paths native to its current execution environment (e.g., `/Users/johnathondoe/...`) into the permanent project repository files. Absolute paths break immediately upon push to a remote repository or clone by another developer.
 
 ## 9. Platform-Agnostic Documentation

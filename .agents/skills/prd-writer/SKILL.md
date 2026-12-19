@@ -1,12 +1,11 @@
 ---
-name: PRD Writer
-description: Generates a baseline Product Requirements Document (PRD) based on product vision and reference materials.
-allowed-tools:
-  - web_search
-references:
-  - resources/templates/prd-template.md
-copyright: Pieter Van Garderen (2026)
+name: prd-writer
+description: Generates a baseline Product Requirements Document (resources/prd.md) from the product vision and reference materials, with a source citation for every requirement. Use when asked to generate, draft or baseline a PRD, or to turn a product vision into product requirements.
 license: MIT
+allowed-tools: web_search
+metadata:
+  title: "PRD Writer"
+  copyright: "Pieter Van Garderen (2026)"
 ---
 
 # PRD Writer Skill (PRD Generator)
@@ -42,3 +41,9 @@ Read the newly finalized `resources/prd.md` and the original `resources/product-
 
 ### Step 6: Final Review
 Present the generated `resources/prd.md` and the updated `README.md` to the user for review and refinement.
+
+## Bundled references
+
+- [references/rfc-2119-req-terms.md](references/rfc-2119-req-terms.md): the RFC 2119 requirement keywords (MUST, SHOULD, MAY). Read it before drafting requirements in Step 4, and word every requirement with those keywords.
+
+Each file above is a copy of the knowledge base concept with the same filename in `.agents/kb/`, bundled so this skill works on its own. The knowledge base file is the source of truth: when it changes, copy it here again.
